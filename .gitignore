@@ -1,0 +1,19 @@
+# 排除不需要上传的文件
+node_modules/
+vendor/
+data/
+*.webm
+*.git/
+*.gitignore
+README.md
+INSTALL.md
+DEPLOY_GUIDE.txt
+SUMMARY.md
+deploy.sh
+*.md
+!.gitignore
+
+# 不上传IDE文件
+.idea/
+.vscode/
+*.log
