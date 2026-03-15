@@ -1,0 +1,64 @@
+# EVE Jump Navigation - Nginx Configuration
+
+## 请在服务器上执行以下命令配置Nginx:
+
+### 1. 创建Nginx虚拟主机配置
+```bash
+cat > /etc/nginx/conf.d/jump.conf << 'EOF'
+server {
+    listen 80;
+    server_name 47.116.211.186 jump.sgfans.org;
+    root /var/www/jump;
+    index index.php index.html;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        fastcgi_pass unix:/run/php/php-fpm.sock;
+        fastcgi_index index.php;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_param PHP_VALUE upload_max_filesize=50M;
+    }
+
+    location ~ /\.ht {
+        deny all;
+    }
+}
+EOF
+```
+
+### 2. 重新加载Nginx
+```bash
+nginx -t  # 测试配置
+nginx -s reload  # 重新加载
+```
+
+### 3. 验证配置
+```bash
+curl -s http://47.116.211.186/jump/
+```
+
+### 4. (可选) 配置域名绑定
+如果要使用域名 jump.sgfans.org，请在DNS中添加A记录指向 47.116.211.186，然后修改上面的 `server_name` 行：
+```
+server_name 47.116.211.186 jump.sgfans.org;
+```
+
+---
+
+## 当前状态
+✅ 代码已上传到: /var/www/jump/
+✅ 数据目录已创建: /var/www/jump/data/
+✅ 文件权限已设置
+✅ GitHub仓库已创建: https://github.com/TusZyc/eve-tools
+
+## 待完成
+❌ Nginx虚拟主机配置
+❌ 重新加载Nginx服务
+❌ 验证网站访问
+
+## 访问地址（配置完成后）
+http://47.116.211.186/jump/
